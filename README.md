@@ -121,7 +121,7 @@ Variáveis principais:
 | `FRONTEND_URL` | Link enviado no e-mail de redefinição |
 | `MAX_FILE_SIZE_MB` | Limite de upload |
 | `CORS_ORIGIN` | Origem permitida no backend |
-| `VITE_API_URL` | URL da API consumida pelo frontend |
+| `VITE_API_URL` | URL da API consumida pelo frontend; use `/api` em Docker (proxy no Nginx) ou `http://localhost:3001` no dev |
 | `POSTGRES_PORT`, `API_PORT`, `WEB_PORT`, `ADMINER_PORT` | Portas publicadas pelo Compose |
 
 **Nunca** commite `.env` nem credenciais reais. O `.gitignore` já os exclui.
