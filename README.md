@@ -182,6 +182,17 @@ chmod +x deploy.sh
 
 Para atualizar depois de um push: `git pull && docker compose -f docker-compose.prod.yml up -d --build`.
 
+### 6. Deploy gratuito (Render + Neon)
+
+Alternativa sem VPS, usando apenas contas gratuitas:
+
+1. Crie um projeto PostgreSQL gratuito na **Neon** (https://neon.com). Copie a string de conexão **direct** e monte a URL com parâmetros: `postgresql://USUARIO:SENHA@HOST/DB?schema=public&sslmode=require`.
+2. No **Render** (https://render.com), crie um **Blueprint** apontando para este repositório (arquivo `render.yaml`, branch `master`).
+3. Preencha as variáveis pedidas: `DATABASE_URL` (da Neon), `CORS_ORIGIN` e `FRONTEND_URL` (URL do site, ex.: `https://organizaia-web.onrender.com`), `GEMINI_API_KEY`. SMTP é opcional.
+4. O blueprint cria a API (Docker, plano free), o frontend (static site) e injeta a URL da API no build do frontend. As migrations rodam automaticamente na inicialização da API.
+
+Limitações conhecidas dos planos gratuitos (2026): a API free dorme após 15 minutos e a primeira requisição pode levar ~1 minuto; a Render bloqueia SMTP nas portas 25/465/587, então a recuperação por e-mail exige um provedor HTTP de e-mail ou plano pago. O banco Neon free é permanente (1 GB por projeto, escala a zero após 5 min).
+
 ## Testes
 
 ```bash
