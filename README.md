@@ -162,6 +162,26 @@ npm run dev
 
 Frontend em http://localhost:5173, API em http://localhost:3001.
 
+### 5. Deploy em VPS
+
+O arquivo `docker-compose.prod.yml` sobe PostgreSQL, API, frontend e Caddy. O Caddy faz proxy reverso: `/api/*` vai para a API e o restante para o frontend. Banco e API **não** publicam portas diretamente.
+
+```bash
+git clone https://github.com/SEU-USUARIO/organizaia.git
+cd organizaia
+cp .env.example .env
+# edite .env: DOMAIN, JWT_SECRET, POSTGRES_PASSWORD, GEMINI_API_KEY, SMTP_*, FRONTEND_URL
+chmod +x deploy.sh
+./deploy.sh
+```
+
+- Com domínio: defina `DOMAIN=organizaia.seudominio.com`, aponte o DNS para o IP da VPS e libere as portas 80/443. O Caddy emite e renova o certificado automaticamente.
+- Somente com IP: defina `DOMAIN=:80` e acesse `http://IP-DA-VPS`. Sem HTTPS, não use em produção com dados reais.
+- Defina `FRONTEND_URL` com a URL pública para os links de redefinição de senha.
+- Nunca versionar `.env`: ele contém senhas e chaves de API.
+
+Para atualizar depois de um push: `git pull && docker compose -f docker-compose.prod.yml up -d --build`.
+
 ## Testes
 
 ```bash
