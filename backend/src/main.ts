@@ -8,12 +8,15 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = app.get(ConfigService);
 
+  const origins = (config.get<string>('CORS_ORIGIN') ?? 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+  const allowAnyOrigin = origins.includes('*');
+
   app.enableCors({
-    origin: (config.get<string>('CORS_ORIGIN') ?? 'http://localhost:5173')
-      .split(',')
-      .map((origin) => origin.trim())
-      .filter(Boolean),
-    credentials: true,
+    origin: allowAnyOrigin ? true : origins,
+    credentials: !allowAnyOrigin,
   });
 
   app.useGlobalPipes(
