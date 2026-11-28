@@ -17,7 +17,7 @@ services:
       - key: JWT_EXPIRES_IN
         value: 1d
       - key: CORS_ORIGIN
-        sync: false
+        value: "*"
       - key: FRONTEND_URL
         sync: false
       - key: GEMINI_API_KEY
@@ -38,16 +38,3 @@ services:
         sync: false
       - key: MAIL_FROM
         value: "OrganizaIA <noreply@organizaia.local>"
-
-  - type: web
-    name: organizaia-web
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: ./dist
-    envVars:
-      - key: VITE_API_URL
-        fromService:
-          name: organizaia-api
-          type: web
-          envVarKey: RENDER_EXTERNAL_URL
