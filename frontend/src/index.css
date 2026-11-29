@@ -3,10 +3,39 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    --app-bg: #0b0e14;
+    --surface: #131822;
+    --surface-raised: #161b26;
+    --line: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #5e5ce6;
+  }
+
   html {
     font-family: Inter, system-ui, -apple-system, sans-serif;
   }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    @apply antialiased;
+    background: var(--app-bg);
+    color: var(--text-main);
   }
+
+  /* Keep the existing utility-based screens coherent under the shared dark theme. */
+  [class~="bg-white"], [class~="bg-slate-50"], [class~="bg-slate-100"] { background-color: var(--surface) !important; }
+  [class~="bg-slate-200"] { background-color: #202838 !important; }
+  [class~="text-slate-900"], [class~="text-slate-800"], [class~="text-slate-700"] { color: var(--text-main) !important; }
+  [class~="text-slate-600"], [class~="text-slate-500"], [class~="text-slate-400"] { color: var(--text-muted) !important; }
+  [class~="border-slate-100"], [class~="border-slate-200"], [class~="border-slate-300"] { border-color: var(--line) !important; }
+  [class~="divide-slate-100"] > :not([hidden]) ~ :not([hidden]) { border-color: var(--line) !important; }
+  [class~="bg-brand-50"], [class~="bg-brand-100"] { background-color: rgba(94, 92, 230, 0.16) !important; }
+  [class~="text-brand-700"], [class~="text-brand-800"] { color: #a5a4ff !important; }
+  [class~="bg-amber-50"] { background-color: #2b2114 !important; }
+  [class~="text-amber-700"] { color: #fbbf24 !important; }
+  [class~="bg-emerald-50"] { background-color: #112925 !important; }
+  [class~="text-emerald-700"] { color: #34d399 !important; }
+  [class~="bg-red-50"] { background-color: #301b23 !important; }
+  [class~="text-red-700"] { color: #fda4af !important; }
 }

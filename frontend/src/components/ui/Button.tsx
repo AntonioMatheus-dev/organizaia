@@ -9,10 +9,10 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand-700 text-white hover:bg-brand-800 focus:ring-brand-500',
-  secondary: 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-brand-500',
+  primary: 'bg-[#5e5ce6] text-white hover:bg-[#6d6bf0] hover:shadow-[0_0_22px_rgba(94,92,230,0.28)] focus:ring-[#7775ff]',
+  secondary: 'bg-white/10 text-slate-100 border border-white/15 backdrop-blur-lg hover:bg-white/15 focus:ring-brand-500',
   danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-400',
-  ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 focus:ring-brand-500',
+  ghost: 'bg-transparent text-slate-400 hover:bg-white/5 focus:ring-brand-500',
 };
 
 export function Button({
@@ -25,7 +25,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-offset-[#0b0e14] disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
       disabled={disabled || loading}
       {...props}
     >

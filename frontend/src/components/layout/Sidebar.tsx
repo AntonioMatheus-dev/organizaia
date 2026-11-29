@@ -25,7 +25,7 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
     <>
       {open && <div className="fixed inset-0 z-30 bg-slate-900/50 lg:hidden" onClick={onClose} />}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-slate-900 text-slate-300 transition-transform duration-200 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}
+        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/[0.08] bg-[#131822] text-slate-300 transition-transform duration-200 lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
           <div className="flex items-center gap-2">
@@ -45,8 +45,8 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
               end={end}
               onClick={onClose}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
-                  isActive ? 'bg-brand-700 text-white' : 'hover:bg-slate-800 hover:text-white'
+                `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                  isActive ? 'bg-[#5e5ce6]/20 text-white ring-1 ring-[#5e5ce6]/30' : 'hover:bg-white/5 hover:text-white'
                 }`
               }
             >
